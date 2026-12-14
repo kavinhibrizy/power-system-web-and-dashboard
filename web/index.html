@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Briefing operasi 2025: neraca daya harian, komposisi pembangkit intraday, profil beban 25 IBT, dan pembanding Mandirancan.">
+  <meta name="theme-color" content="#125D72">
+  <title>Neraca Daya &amp; Beban IBT 2025 — Briefing Operasi</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#konten" data-i18n="a11y.skip">Langsung ke konten</a>
+
+  <div class="site">
+    <aside class="rail" data-i18n-aria="rail.aria" aria-label="Navigasi laporan">
+      <div class="rail-head">
+        <a class="brand" href="#ringkasan" data-i18n-aria="brand.aria" aria-label="Neraca Daya dan Beban IBT 2025 — kembali ke ringkasan">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" fill="none">
+            <rect x="1" y="1" width="38" height="38" stroke="currentColor" stroke-opacity=".28"/>
+            <path d="M7 32V8M7 32h26" stroke="currentColor" stroke-opacity=".32"/>
+            <path d="M9 15c6-1 9-6 13-6 5 0 8 5 10 13" stroke="#EFE62F" stroke-width="2"/>
+            <path d="M9 28c6-1 9-4 13-4s7 2 9 4" stroke="currentColor" stroke-width="1.4" stroke-opacity=".65"/>
+          </svg>
+          <span class="brand-copy">
+            <span class="brand-kicker" data-i18n="brand.kicker">Briefing operasi</span>
+            <span class="brand-name" data-i18n-html="brand.name">Neraca Daya &amp;<br> Beban IBT</span>
+          </span>
+        </a>
+        <div class="lang-switch" id="lang-switch" role="group" data-i18n-aria="lang.group" aria-label="Pilih bahasa">
+          <button type="button" data-lang="id" lang="id" aria-pressed="true" title="Bahasa Indonesia">ID</button>
+          <button type="button" data-lang="en" lang="en" aria-pressed="false" title="English">EN</button>
+        </div>
+      </div>
+
+      <p class="rail-year">2025</p>
+
+      <nav class="rail-nav" id="rail-nav" data-i18n-aria="nav.aria" aria-label="Bagian laporan">
+        <a class="nav-link" href="#ringkasan" data-section="ringkasan"><span class="nav-num">00</span><span data-i18n="nav.overview">Ringkasan</span></a>
+        <a class="nav-link" href="#neraca" data-section="neraca"><span class="nav-num">01</span><span data-i18n="nav.neraca">Neraca daya</span></a>
+        <a class="nav-link" href="#dispatcher" data-section="dispatcher"><span class="nav-num">02</span><span data-i18n="nav.intraday">Intraday</span></a>
+        <a class="nav-link" href="#profil" data-section="profil"><span class="nav-num">03</span><span data-i18n="nav.ibt">Beban IBT</span></a>
+        <a class="nav-link" href="#mandirancan" data-section="mandirancan"><span class="nav-num">04</span><span data-i18n="nav.mandirancan">Mandirancan</span></a>
+        <a class="nav-link" href="#data" data-section="data"><span class="nav-num">05</span><span data-i18n="nav.data">Catatan data</span></a>
+      </nav>
+
+      <div class="rail-foot">
+        <p class="rail-label" data-i18n="rail.coverage">Cakupan</p>
+        <p data-i18n-html="rail.coverageText">25 IBT · 10 cabang<br>17.508 slot setengah jam</p>
+        <p class="rail-label" data-i18n="rail.sources">Sumber</p>
+        <p data-i18n="rail.sourcesText">Nerda Harian, Logsheet, data kit KEV, LOAD IBT 2025.</p>
+        <button class="print-button" id="print-button" type="button" data-i18n="rail.print">Cetak / simpan PDF</button>
+      </div>
+    </aside>
+
+    <div class="page">
+      <main id="konten" class="main">
+        <div class="error-banner" id="error-banner" role="alert" hidden></div>
+
+        <section class="hero" id="ringkasan" data-report-section aria-labelledby="judul-utama">
+          <div class="hero-topline">
+            <span class="eyebrow" data-i18n="hero.eyebrow">Briefing operasi · Data 2025</span>
+            <span class="hero-updated" id="hero-updated">Data dashboard</span>
+          </div>
+
+          <div class="hero-grid">
+            <div class="hero-title">
+              <h1 id="judul-utama" data-i18n-html="hero.title">Neraca daya<br><em>&amp; beban IBT</em></h1>
+              <p class="hero-year">2025</p>
+            </div>
+
+            <div class="hero-intro">
+              <p class="lede" data-i18n="hero.lede">Beban puncak sistem, ruang cadangan, komposisi pembangkit, dan pergerakan beban 25 IBT — disatukan dari empat kelompok data operasi menjadi satu bacaan.</p>
+              <dl class="scope">
+                <div>
+                  <dt data-i18n="hero.scope.nerda">Nerda Harian</dt>
+                  <dd data-i18n="hero.scope.nerdaText">365 hari · Jan–Des 2025</dd>
+                </div>
+                <div>
+                  <dt data-i18n="hero.scope.ibt">Beban IBT</dt>
+                  <dd data-i18n="hero.scope.ibtText">25 unit · 10 cabang · 420.336 baris</dd>
+                </div>
+                <div>
+                  <dt data-i18n="hero.scope.res">Resolusi IBT</dt>
+                  <dd data-i18n="hero.scope.resText">30 menit · 17.520 slot per unit</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        <section class="kpi-band" data-i18n-aria="kpi.aria" aria-label="Angka kunci 2025">
+          <article class="kpi">
+            <p class="kpi-label" data-i18n="kpi.nercaLabel">Beban puncak Nerda</p>
+            <p class="kpi-number"><span id="kpi-nerca-peak">34.342</span><span class="kpi-unit">MW</span></p>
+            <p class="kpi-foot" id="kpi-nerca-peak-date">29 Oktober 2025</p>
+          </article>
+          <article class="kpi">
+            <p class="kpi-label" data-i18n="kpi.rmLabel">Reserve margin minimum</p>
+            <p class="kpi-number"><span id="kpi-rm-min">43,5</span><span class="kpi-unit">%</span></p>
+            <p class="kpi-foot" id="kpi-rm-date">24 September 2025</p>
+          </article>
+          <article class="kpi">
+            <p class="kpi-label" data-i18n="kpi.ibtLabel">Puncak gabungan IBT</p>
+            <p class="kpi-number"><span id="kpi-ibt-peak">5.007</span><span class="kpi-unit">MW</span></p>
+            <p class="kpi-foot" id="kpi-ibt-peak-date">3 Juli 2025 · 18.00 · 50,1% kapasitas</p>
+          </article>
+          <article class="kpi kpi--warning">
+            <p class="kpi-label" data-i18n="kpi.opLabel">Hari rasio cadangan operasi &lt;15%</p>
+            <p class="kpi-number"><span id="kpi-op-days">232</span><span class="kpi-unit" data-i18n="kpi.daysUnit">hari</span></p>
+            <p class="kpi-foot" id="kpi-op-foot">minimum 6,3% · 24 September 2025</p>
+          </article>
+        </section>
+
+        <section class="findings" aria-labelledby="temuan-title">
+          <header class="section-head section-head--compact">
+            <div>
+              <p class="section-kicker" data-i18n="findings.kicker">Arah baca</p>
+              <h2 id="temuan-title" data-i18n="findings.title">Tiga hal yang paling menentukan.</h2>
+            </div>
+            <p class="section-aside" data-i18n="findings.aside">Angka dihitung ulang dari berkas sumber. Definisi dan catatan kualitas ada di bagian 05.</p>
+          </header>
+
+          <div class="findings-grid">
+            <article class="finding">
+              <span class="finding-index">01</span>
+              <h3 data-i18n="findings.1.title">Oktober adalah puncak tahun.</h3>
+              <p data-i18n-html="findings.1.body">Beban puncak Nerda mencapai <strong>34.341,9 MW</strong> pada 29 Oktober. Rata-rata tahunan 30.612,5 MW. Ada 9 penambahan pembangkit tercatat dengan total 2.669,1 MW.</p>
+            </article>
+            <article class="finding">
+              <span class="finding-index">02</span>
+              <h3 data-i18n="findings.2.title">Armada longgar, unit tertentu ketat.</h3>
+              <p data-i18n-html="findings.2.body">Puncak gabungan 25 IBT <strong>5.006,6 MW</strong> — 50,1% dari kapasitas 10.000 MW. Di tingkat unit, Bandung Selatan IBT I menyentuh 95,6% dan Sukatani IBT II tercatat 112,5%.</p>
+            </article>
+            <article class="finding">
+              <span class="finding-index">03</span>
+              <h3 data-i18n="findings.3.title">Data mentah belum seragam.</h3>
+              <p data-i18n-html="findings.3.body">Ada 12 slot setengah jam yang hilang, DELTAMAS IBT III–IV baru tersedia mulai Juli, dan satu bacaan Sukatani IBT II melewati 400 MW. Semua ditandai terbuka, bukan dihapus diam-diam.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="report-section" id="neraca" data-report-section aria-labelledby="neraca-title">
+          <header class="section-head">
+            <div>
+              <p class="section-kicker"><span class="section-index">01</span><span data-i18n="s1.kicker">Neraca daya harian</span></p>
+              <h2 id="neraca-title" data-i18n-html="s1.title">Dua ukuran cadangan,<br>satu tahun beban.</h2>
+            </div>
+            <p class="section-aside" data-i18n="s1.aside">Sumber: Nerda Harian Dataset, 365 baris · satuan MW.</p>
+          </header>
+
+          <div class="chart-shell">
+            <div class="chart-head">
+              <div>
+                <h3 data-i18n="s1.load.title">Beban puncak, mampu pasok, dan cadangan operasi</h3>
+                <p data-i18n="s1.load.subtitle">Area berwarna adalah selisih mampu pasok terhadap beban puncak.</p>
+              </div>
+              <span class="unit-tag">MW</span>
+            </div>
+            <div id="chart-nerca-load" class="js-chart chart chart--tall" role="img" data-i18n-aria="s1.load.aria" aria-label="Grafik garis beban puncak, mampu pasok, dan cadangan operasi sepanjang 2025"></div>
+            <p class="chart-caption" data-i18n="s1.load.caption">Puncak tahunan 34.341,9 MW pada 29 Oktober; rata-rata beban puncak 30.612,5 MW.</p>
+          </div>
+
+          <div class="grid-2">
+            <div class="chart-shell">
+              <div class="chart-head chart-head--with-control">
+                <div>
+                  <h3 data-i18n="s1.reserve.title">Ruang cadangan</h3>
+                  <p data-i18n="s1.reserve.subtitle">Pilih ukuran yang ingin dibaca.</p>
+                </div>
+                <div class="segmented" id="reserve-switch" role="group" data-i18n-aria="s1.reserve.switchAria" aria-label="Pilih metrik cadangan">
+                  <button type="button" data-value="operating" aria-pressed="true" data-i18n="s1.reserve.operating">Rasio operasi</button>
+                  <button type="button" data-value="accounting" aria-pressed="false" data-i18n="s1.reserve.accounting">Reserve margin</button>
+                </div>
+              </div>
+              <div id="chart-nerca-reserve" class="js-chart chart" role="img" data-i18n-aria="s1.reserve.chartAria" aria-label="Grafik metrik ruang cadangan harian"></div>
+              <p class="chart-caption" id="reserve-caption"></p>
+            </div>
+
+            <div class="chart-shell">
+              <div class="chart-head">
+                <div>
+                  <h3 data-i18n="s1.monthly.title">Irama beban puncak bulanan</h3>
+                  <p data-i18n="s1.monthly.subtitle">Batang: rata-rata bulanan. Garis: nilai tertinggi bulan itu.</p>
+                </div>
+              </div>
+              <div id="chart-nerca-monthly" class="js-chart chart" role="img" data-i18n-aria="s1.monthly.aria" aria-label="Grafik batang rata-rata dan garis beban puncak tertinggi bulanan"></div>
+              <p class="chart-caption" data-i18n="s1.monthly.caption">September–November adalah periode paling berat; Oktober rata-rata 32.409,3 MW.</p>
+            </div>
+          </div>
+
+          <div class="additions-block">
+            <div class="block-head">
+              <div>
+                <h3 data-i18n="s1.additions.title">Penambahan pembangkit yang tercatat</h3>
+                <p data-i18n-html="s1.additions.subtitle">Mengikuti kolom <span class="mono">TAMBAHAN PEMBANGKIT</span> pada Nerda Harian.</p>
+              </div>
+              <p class="block-stat"><strong id="additions-total">2.669,1 MW</strong><span id="additions-count">9 entri</span></p>
+            </div>
+            <div id="additions-list" class="additions-grid"></div>
+          </div>
+        </section>
+
+        <section class="report-section" id="dispatcher" data-report-section aria-labelledby="dispatch-title-page">
+          <header class="section-head">
+            <div>
+              <p class="section-kicker"><span class="section-index">02</span><span data-i18n="s2.kicker">Operasi intraday</span></p>
+              <h2 id="dispatch-title-page" data-i18n-html="s2.title">Sehari operasi,<br>dua sumber, satu resolusi.</h2>
+            </div>
+            <p class="section-aside" data-i18n="s2.aside">Resolusi 30 menit · potongan operasi regional, bukan angka sistem penuh.</p>
+          </header>
+
+          <div class="chart-shell">
+            <div class="chart-head chart-head--with-control">
+              <div>
+                <h3 id="dispatch-title">Logsheet Nerda Recap</h3>
+                <p id="dispatch-subtitle">Snapshot satu hari operasi.</p>
+              </div>
+              <div class="segmented" id="dispatch-source" role="group" data-i18n-aria="s2.sourceAria" aria-label="Pilih sumber data dispatch">
+                <button type="button" data-value="logsheet" aria-pressed="true">Logsheet</button>
+                <button type="button" data-value="kit" aria-pressed="false" data-i18n="s2.kitButton">Data kit · 7–14 Agu</button>
+              </div>
+            </div>
+
+            <div class="control-row">
+              <div class="field" id="dispatch-date-field" hidden>
+                <label for="dispatch-date" data-i18n="s2.date">Tanggal</label>
+                <select id="dispatch-date"></select>
+              </div>
+              <div class="field">
+                <label for="dispatch-start" data-i18n="s2.fromSlot">Dari slot</label>
+                <select id="dispatch-start"></select>
+              </div>
+              <div class="field">
+                <label for="dispatch-end" data-i18n="s2.toSlot">Sampai slot</label>
+                <select id="dispatch-end"></select>
+              </div>
+              <div class="field field--toggles">
+                <span class="field-label" id="dispatch-toggle-label" data-i18n="s2.lines">Garis yang ditampilkan</span>
+                <div class="toggles" id="dispatch-toggles" role="group" aria-labelledby="dispatch-toggle-label">
+                  <label class="toggle"><input type="checkbox" data-dispatch-series="BP" checked><span>BP</span></label>
+                  <label class="toggle"><input type="checkbox" data-dispatch-series="IBT" checked><span>IBT</span></label>
+                  <label class="toggle"><input type="checkbox" data-dispatch-series="TRANSFER"><span>TRANSFER</span></label>
+                  <label class="toggle"><input type="checkbox" data-dispatch-series="DMP" checked><span>Total DMP</span></label>
+                  <label class="toggle"><input type="checkbox" data-dispatch-series="RM" checked><span>RM</span></label>
+                </div>
+              </div>
+            </div>
+
+            <div class="metric-strip" id="dispatch-metrics" data-i18n-aria="s2.metricsAria" aria-label="Ringkasan hari terpilih"></div>
+
+            <div class="dispatch-grid">
+              <div class="dispatch-chart-wrap">
+                <div id="chart-dispatch" class="js-chart chart chart--dispatch" role="img" data-i18n-aria="s2.chartAria" aria-label="Grafik komposisi pembangkit dan beban per setengah jam"></div>
+                <ul class="source-legend" id="source-legend" data-i18n-aria="s2.legendAria" aria-label="Legenda jenis pembangkit"></ul>
+              </div>
+              <aside class="slot-card" aria-live="polite" aria-atomic="true">
+                <p class="slot-kicker" data-i18n="s2.slotKicker">Rincian slot</p>
+                <p class="slot-title" id="slot-title">—</p>
+                <p class="slot-hint" data-i18n="s2.slotHint">Klik garis atau titik data untuk memilih slot lain.</p>
+                <dl class="slot-list" id="slot-list"></dl>
+              </aside>
+            </div>
+            <p class="chart-caption" id="dispatch-caption"></p>
+          </div>
+
+          <div class="callout callout--warm">
+            <p class="callout-label" data-i18n="s2.calcLabel">Cara hitung</p>
+            <p data-i18n-html="s2.calcBody"><span class="mono">DMP = KIT + IBT + TRANSFER</span> dan <span class="mono">RM = (DMP − BP) / BP × 100%</span>. Pada data kit, nilai DMP/RM tersimpan hanya terisi di baris pertama dan tidak konsisten dengan komponennya; nilai itu disimpan sebagai jejak audit, sedangkan grafik memakai hasil hitung ulang.</p>
+          </div>
+        </section>
+
+        <section class="report-section" id="profil" data-report-section aria-labelledby="profil-title">
+          <header class="section-head">
+            <div>
+              <p class="section-kicker"><span class="section-index">03</span><span data-i18n="s3.kicker">Profil beban IBT</span></p>
+              <h2 id="profil-title" data-i18n-html="s3.title">Pola harian, durasi beban,<br>dan posisi tiap unit.</h2>
+            </div>
+            <p class="section-aside" data-i18n="s3.aside">25 IBT · 10 cabang · 420.336 bacaan setengah jam · kapasitas 400 MW per unit.</p>
+          </header>
+
+          <div class="chart-shell">
+            <div class="chart-head chart-head--with-control">
+              <div>
+                <h3 data-i18n="s3.profile.title">Profil harian per unit</h3>
+                <p data-i18n="s3.profile.subtitle">Pilih cabang, unit, dan tanggal. Nilai kosong tidak diimputasi.</p>
+              </div>
+              <button class="text-button" id="profile-peak-button" type="button" data-i18n="s3.profile.peakButton">Ke hari puncak armada · 3 Juli</button>
+            </div>
+            <div class="control-row">
+              <div class="field">
+                <label for="profile-branch" data-i18n="s3.profile.branch">Cabang</label>
+                <select id="profile-branch"></select>
+              </div>
+              <div class="field">
+                <label for="profile-unit" data-i18n="s3.profile.unit">IBT</label>
+                <select id="profile-unit"></select>
+              </div>
+              <div class="field">
+                <label for="profile-date" data-i18n="s3.profile.date">Tanggal</label>
+                <input id="profile-date" type="date" min="2025-01-01" max="2025-12-31" value="2025-07-03">
+              </div>
+            </div>
+            <div class="metric-strip" id="profile-metrics" data-i18n-aria="s3.profile.aria" aria-label="Ringkasan profil harian"></div>
+            <div id="chart-profile" class="js-chart chart" role="img" data-i18n-aria="s3.profile.chartAria" aria-label="Grafik profil beban harian per setengah jam"></div>
+            <p class="chart-caption" id="profile-caption"></p>
+          </div>
+
+          <div class="chart-shell">
+            <div class="chart-head">
+              <div>
+                <h3 data-i18n="s3.ldc.title">Kurva durasi beban</h3>
+                <p data-i18n="s3.ldc.subtitle">Nilai setengah jam diurutkan menurun terhadap persentase waktu. Garis 90% dan 100% adalah penanda pembacaan.</p>
+              </div>
+            </div>
+            <div class="control-row">
+              <div class="field">
+                <label for="ldc-period" data-i18n="s3.ldc.period">Periode</label>
+                <select id="ldc-period">
+                  <option value="all" data-i18n="s3.ldc.year">Tahun 2025</option>
+                  <option value="1" data-i18n="month.1">Januari</option>
+                  <option value="2" data-i18n="month.2">Februari</option>
+                  <option value="3" data-i18n="month.3">Maret</option>
+                  <option value="4" data-i18n="month.4">April</option>
+                  <option value="5" data-i18n="month.5">Mei</option>
+                  <option value="6" data-i18n="month.6">Juni</option>
+                  <option value="7" data-i18n="month.7">Juli</option>
+                  <option value="8" data-i18n="month.8">Agustus</option>
+                  <option value="9" data-i18n="month.9">September</option>
+                  <option value="10" data-i18n="month.10">Oktober</option>
+                  <option value="11" data-i18n="month.11">November</option>
+                  <option value="12" data-i18n="month.12">Desember</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="ldc-branch" data-i18n="s3.ldc.branch">Cabang</label>
+                <select id="ldc-branch"></select>
+              </div>
+              <div class="field">
+                <label for="ldc-unit" data-i18n="s3.ldc.unit">IBT</label>
+                <select id="ldc-unit"></select>
+              </div>
+            </div>
+            <div class="ldc-grid">
+              <div id="chart-ldc" class="js-chart chart" role="img" data-i18n-aria="s3.ldc.chartAria" aria-label="Grafik kurva durasi beban"></div>
+              <aside class="ldc-side">
+                <div class="metric-grid" id="ldc-metrics" data-i18n-aria="s3.ldc.metricsAria" aria-label="Ringkasan kurva durasi beban"></div>
+                <div class="top-table-block">
+                  <h4 data-i18n="s3.ldc.topTitle">Lima pembebanan tertinggi</h4>
+                  <div id="ldc-top"></div>
+                </div>
+              </aside>
+            </div>
+            <p class="chart-caption" id="ldc-caption"></p>
+          </div>
+
+          <div class="chart-shell">
+            <div class="chart-head chart-head--with-control">
+              <div>
+                <h3 data-i18n="s3.rank.title">Peringkat 10 IBT teratas</h3>
+                <p data-i18n="s3.rank.subtitle">Beban rata-rata, beban puncak, atau persentase pembebanan puncak.</p>
+              </div>
+              <div class="segmented" id="rank-switch" role="group" data-i18n-aria="s3.rank.switchAria" aria-label="Pilih metrik peringkat">
+                <button type="button" data-value="mean" aria-pressed="true" data-i18n="s3.rank.mean">Rata-rata</button>
+                <button type="button" data-value="peak" aria-pressed="false" data-i18n="s3.rank.peak">Puncak</button>
+                <button type="button" data-value="util" aria-pressed="false" data-i18n="s3.rank.loading">% kapasitas</button>
+              </div>
+            </div>
+            <div id="chart-ranking" class="js-chart chart chart--rank" role="img" data-i18n-aria="s3.rank.chartAria" aria-label="Grafik peringkat IBT berdasarkan metrik terpilih"></div>
+            <p class="chart-caption" id="ranking-caption"></p>
+          </div>
+        </section>
+
+        <section class="report-section" id="mandirancan" data-report-section aria-labelledby="mandirancan-title">
+          <header class="section-head">
+            <div>
+              <p class="section-kicker"><span class="section-index">04</span><span data-i18n="s4.kicker">Pembanding Mandirancan</span></p>
+              <h2 id="mandirancan-title" data-i18n-html="s4.title">Januari–Mei,<br>dua tahun yang berbeda.</h2>
+            </div>
+            <p class="section-aside" data-i18n="s4.aside">Berkas 2026 bernama “sd Mei 2026”. Baris Juni–Desember bernilai nol dan tidak dipakai.</p>
+          </header>
+
+          <div class="chart-shell">
+            <div class="chart-head">
+              <div>
+                <h3 data-i18n="s4.chart.title">Rata-rata beban bulanan</h3>
+                <p data-i18n="s4.chart.subtitle">Hanya bulan yang tercakup pada berkas 2026 yang dibandingkan.</p>
+              </div>
+              <ul class="inline-legend" data-i18n-aria="s4.legendAria" aria-label="Legenda tahun">
+                <li><span class="swatch swatch--2025"></span>2025</li>
+                <li><span class="swatch swatch--2026"></span>2026</li>
+              </ul>
+            </div>
+
+            <div class="coverage-block">
+              <p class="coverage-label" data-i18n="s4.coverage.label">Cakupan data 2026</p>
+              <div class="coverage-meter" role="img" data-i18n-aria="s4.coverage.aria" aria-label="Cakupan Januari sampai Mei 2026">
+                <span class="coverage-on" style="width: 41.37%"></span>
+              </div>
+              <p class="coverage-note" data-i18n-html="s4.coverage.note"><span class="mono">1 Jan–31 Mei 2026</span> tercakup · Juni–Desember bernilai nol, di luar cakupan</p>
+            </div>
+
+            <div class="mandirancan-grid">
+              <article class="mini-chart-card">
+                <header class="mini-chart-head">
+                  <h4>IBT I</h4>
+                  <p class="delta" id="mandirancan-delta-1">—</p>
+                </header>
+                <div id="chart-mandirancan-1" class="js-chart chart chart--mini" role="img" data-i18n-aria="s4.chart1.aria" aria-label="Perbandingan beban bulanan IBT I 2025 dan 2026"></div>
+              </article>
+              <article class="mini-chart-card">
+                <header class="mini-chart-head">
+                  <h4>IBT II</h4>
+                  <p class="delta" id="mandirancan-delta-2">—</p>
+                </header>
+                <div id="chart-mandirancan-2" class="js-chart chart chart--mini" role="img" data-i18n-aria="s4.chart2.aria" aria-label="Perbandingan beban bulanan IBT II 2025 dan 2026"></div>
+              </article>
+            </div>
+            <p class="chart-caption" id="mandirancan-caption"></p>
+          </div>
+        </section>
+
+        <section class="report-section" id="data" data-report-section aria-labelledby="data-title">
+          <header class="section-head">
+            <div>
+              <p class="section-kicker"><span class="section-index">05</span><span data-i18n-html="s5.kicker">Catatan data &amp; metode</span></p>
+              <h2 id="data-title" data-i18n-html="s5.title">Yang belum rapi,<br>dan bagaimana diperlakukan.</h2>
+            </div>
+            <p class="section-aside" data-i18n="s5.aside">Semua penanganan bersifat terbuka; nilai yang dipertanyakan tidak dihapus otomatis.</p>
+          </header>
+
+          <div class="quality-layout">
+            <div class="table-shell" tabindex="0" role="region" data-i18n-aria="s5.table.aria" aria-label="Tabel kualitas data, dapat digeser horizontal">
+              <table class="quality-table">
+                <thead>
+                  <tr>
+                    <th scope="col" data-i18n="s5.table.dataset">Dataset</th>
+                    <th scope="col" data-i18n="s5.table.issue">Isu</th>
+                    <th scope="col" data-i18n="s5.table.finding">Temuan</th>
+                    <th scope="col" data-i18n="s5.table.treatment">Penanganan</th>
+                  </tr>
+                </thead>
+                <tbody id="quality-body"></tbody>
+              </table>
+            </div>
+
+            <aside class="method-card">
+              <p class="method-kicker" data-i18n="s5.method.kicker">Definisi kunci</p>
+              <dl class="method-list">
+                <div>
+                  <dt data-i18n="s5.method.reserveLabel">Reserve margin</dt>
+                  <dd data-i18n-html="s5.method.reserveDef"><code>(Daya Mampu Netto − Beban Puncak) / Beban Puncak</code></dd>
+                </div>
+                <div>
+                  <dt data-i18n="s5.method.opLabel">Rasio cadangan operasi</dt>
+                  <dd data-i18n-html="s5.method.opDef"><code>Cadangan Operasi / Mampu Pasok</code>. Garis 15% pada grafik adalah penanda baca, bukan klaim batas regulasi.</dd>
+                </div>
+                <div>
+                  <dt data-i18n="s5.method.dmpLabel">Total DMP</dt>
+                  <dd data-i18n-html="s5.method.dmpDef"><code>KIT + IBT + TRANSFER</code> untuk data operasi intraday.</dd>
+                </div>
+                <div>
+                  <dt data-i18n="s5.method.capLabel">Kapasitas IBT</dt>
+                  <dd data-i18n-html="s5.method.capDef">400 MW per unit, mengikuti kolom <span class="mono">KAPASITAS</span> pada data sumber.</dd>
+                </div>
+                <div>
+                  <dt data-i18n="s5.method.ldcLabel">LDC</dt>
+                  <dd data-i18n-html="s5.method.ldcDef">Nilai 30 menit diurutkan menurun. Kapasitas armada = jumlah unit aktif terbanyak pada periode × 400 MW.</dd>
+                </div>
+              </dl>
+              <p class="method-source" data-i18n-html="s5.method.source">Data mentah CSV diabaikan Git. Data dashboard dibangun ulang dari notebook melalui <span class="mono">scripts/build_data.py</span>.</p>
+            </aside>
+          </div>
+        </section>
+      </main>
+
+      <footer class="colophon">
+        <div>
+          <p class="colophon-title" data-i18n-html="footer.title">Neraca Daya &amp; Beban IBT 2025</p>
+          <p><span data-i18n="footer.notebook">Notebook:</span> <span class="mono">notebooks/analisis_ketenagalistrikan.ipynb</span></p>
+        </div>
+        <div class="colophon-meta">
+          <p id="generated-at">Data dashboard</p>
+          <p data-i18n="footer.sources">Sumber: Nerda Harian Dataset · Logsheet · data kit kev · LOAD IBT Tahun 2025 · Mandirancan 2026</p>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <noscript>
+    <p class="noscript">Dashboard ini memerlukan JavaScript untuk menggambar grafik. Angka kunci dasar tetap tersedia di halaman; notebook berisi tabel dan grafik lengkap.</p>
+  </noscript>
+
+  <script src="assets/vendor/plotly.min.js"></script>
+  <script src="data/dashboard-data.js"></script>
+  <script src="assets/i18n.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

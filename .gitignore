@@ -1,0 +1,34 @@
+# Data tabular mentah dan hasil olahan
+# Aturan ini sengaja global: semua CSV (sumber maupun cache) tidak ikut Git.
+*.csv
+*.zip
+data/processed/
+
+# Data dashboard web adalah artefak yang ingin ditampilkan; jangan ikut diabaikan.
+!web/data/dashboard-data.js
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+*.failed.ipynb
+
+# Node dan alat bantu
+node_modules/
+
+# Log dan berkas sementara
+*.log
+.tmp/
+
+# Editor dan sistem operasi
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
